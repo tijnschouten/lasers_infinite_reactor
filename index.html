@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <title>LASERS // Infinite Reactor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">⌁</div>
+        <div>
+          <h1>LASERS</h1>
+          <p>INFINITE REACTOR</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><span>SECTOR</span><strong id="sectorValue">01</strong></div>
+        <div class="stat energy-stat"><span>ENERGY</span><strong><span id="energyValue">30</span><small> J</small></strong></div>
+        <div class="stat"><span>BEST</span><strong id="bestValue">01</strong></div>
+        <div class="stat"><span>PHOTONS</span><strong id="photonValue">0</strong></div>
+        <button id="soundButton" class="sound-button" type="button" aria-label="Toggle sound">SOUND ON</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="arena-panel" aria-label="Laser arena">
+        <div class="arena-hud">
+          <div class="sector-copy">
+            <span id="sectorName">IGNITION</span>
+            <small id="sectorModifier">CLEAR SKIES // NO ANOMALIES</small>
+          </div>
+          <div id="comboValue" class="combo-value">×1 COMBO</div>
+        </div>
+
+        <div id="canvasWrap" class="canvas-wrap">
+          <canvas id="gameCanvas" aria-label="Hold and drag to fire lasers at incoming targets"></canvas>
+          <div id="announcement" class="announcement" aria-live="polite"></div>
+          <div id="coreOverlay" class="core-overlay" hidden>
+            <div class="overlay-card">
+              <span class="overlay-kicker">CRITICAL FAILURE</span>
+              <h2>REACTOR BREACH</h2>
+              <p>The core took too much damage. Your upgrades and energy are safe.</p>
+              <button id="rebootButton" type="button">REBOOT THIS SECTOR</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-footer">
+          <div class="meter-block">
+            <div class="meter-label"><span>CORE INTEGRITY</span><strong id="coreText">100 / 100</strong></div>
+            <div class="meter"><div id="coreBar" class="meter-fill core-fill"></div></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label"><span>BEAM HEAT</span><strong id="heatText">0 / 100</strong></div>
+            <div class="meter"><div id="heatBar" class="meter-fill heat-fill"></div></div>
+          </div>
+          <div id="enemyCount" class="enemy-count">3 TARGETS</div>
+        </div>
+      </section>
+
+      <aside class="upgrade-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">REACTOR LAB</span><h2>UPGRADES</h2></div>
+          <span class="spend-label">SPEND ENERGY</span>
+        </div>
+        <div id="upgradeList" class="upgrade-list"></div>
+
+        <div class="prestige-card">
+          <div>
+            <span class="eyebrow">PERMANENT POWER</span>
+            <h3>OVERCLOCK</h3>
+            <p>Reset sectors and upgrades. Each photon permanently adds +15% laser damage.</p>
+          </div>
+          <button id="prestigeButton" type="button" disabled>REACH SECTOR 5</button>
+        </div>
+
+        <div class="how-to">
+          <span class="eyebrow">PILOT MANUAL</span>
+          <h3>HOW TO MELT EVERYTHING</h3>
+          <p><b>HOLD / DRAG</b> to fire. The beam damages every target it touches.</p>
+          <p><b>SPACE</b> auto-aims at the nearest target. Release to cool your beam.</p>
+          <p>Chain kills quickly for a bigger combo and more energy.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>PROCEDURAL SECTORS · LOCAL SAVE · NO DOWNLOADS</span>
+      <div><button id="pauseButton" type="button">PAUSE [P]</button><button id="resetButton" type="button">ERASE SAVE</button></div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
